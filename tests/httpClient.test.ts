@@ -1,5 +1,5 @@
-import { HttpClient } from "../src/httpClient";
-import { OAuth2Token } from "../src/tokens";
+import { HttpClient } from "../src/httpClient.js";
+import { OAuth2Token } from "../src/tokens.js";
 import { describe, test, expect } from "vitest";
 
 describe("HttpClient OAuth2 behavior", () => {

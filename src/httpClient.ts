@@ -1,4 +1,4 @@
-import { OAuth2Token } from "./tokens";
+import { OAuth2Token } from "./tokens.js";
 export type TokenState = OAuth2Token | Record<string, unknown> | null;
 
 export class HttpClient {
@@ -17,11 +17,13 @@ export class HttpClient {
     const headers = opts?.headers ?? {};
 
     if (api) {
-      // BUG: truthiness + instanceof check misses the "plain object" token case.
-      if (
+      // Refresh when missing, expired, or not an OAuth2Token instance (e.g., plain object).
+      const invalidToken =
         !this.oauth2Token ||
-        (this.oauth2Token instanceof OAuth2Token && this.oauth2Token.expired)
-      ) {
+        !(this.oauth2Token instanceof OAuth2Token) ||
+        this.oauth2Token.expired;
+
+      if (invalidToken) {
         this.refreshOAuth2();
       }
 

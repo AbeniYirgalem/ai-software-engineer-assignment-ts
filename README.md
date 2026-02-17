@@ -1,64 +1,58 @@
 # AI Experts Assignment (JS/TS)
 
-This assignment evaluates your ability to:
+## Project Title
 
-- set up a small JavaScript/TypeScript project to run reliably (locally + in Docker),
-- pin dependencies for reproducible installs,
-- write focused tests to reproduce a bug,
-- implement a minimal, reviewable fix.
+AI Experts Assignment: TypeScript HTTP client and tests
 
-## What you will do
+## Description
 
-### 1) Dockerfile (required)
+Small TypeScript/Node.js project focused on a minimal HTTP client plus token utilities, with a lightweight test suite to demonstrate reliable local and Dockerized runs.
 
-Create a `Dockerfile` so the project can run the test suite in a non-interactive, CI-style environment.
+## Tech Stack
 
-Requirements:
+- TypeScript
+- Node.js
+- npm
+- Vitest (test runner)
+- Docker
 
-- Your Docker image must run the test suite by default using npm test.
-- Ensure npm test works in a clean environment (Docker) without manual steps.
-- The build must install dependencies from package.json using npm install.
-- The image must run tests by default (use: `CMD ["npm", "test"]`).
+## Installation & Running Tests Locally
 
-### 2) Pin dependencies (required)
+1. Install dependencies:
 
-- Pin dependency versions in package.json (no ^ / ~; use exact x.y.z).
-- Do not commit lockfiles (package-lock.json, yarn.lock, pnpm-lock.yaml).
+```bash
+npm install
+```
 
-### 3) README updates (required)
+2. Run the test suite:
 
-Update this README to include:
+```bash
+npm test
+```
 
-- how to run the tests locally,
-- how to build and run tests with Docker.
+## Running Tests with Docker
 
-### 4) Find + fix a bug (required)
+1. Build the image (installs dependencies inside the container):
 
-There is a bug somewhere in this repository.
+```bash
+docker build -t ai-assignment .
+```
 
-Your tasks:
+2. Run the tests in the container (default CMD is `npm test`):
 
-- Identify the bug through reading code and/or running tests.
-- Write tests that reproduce the bug (tests should fail on the current code).
-- Apply the smallest possible fix to make the tests pass.
-- Keep the change minimal and reviewable (no refactors).
+```bash
+docker run --rm ai-assignment
+```
 
-## Constraints
+## Project Structure
 
-- Keep changes minimal and reviewable.
-- Do not refactor unrelated code.
-- Do not introduce extra tooling unless required.
-- You may add tests and the smallest code change needed to fix the bug.
+- Dockerfile — builds a non-interactive test runner image
+- package.json — pinned dependencies and npm scripts
+- tsconfig.json — TypeScript configuration
+- src/httpClient.ts — lightweight HTTP client
+- src/tokens.ts — token helper utilities
+- tests/httpClient.test.ts — coverage for HTTP client behavior
+- tests/dummy.test.ts — placeholder sanity test
+- EXPLANATION.md — summary of bug, fix, and coverage notes
+- README.md — this guide
 
-### 5) EXPLANATION.md (required)
-
-Create `EXPLANATION.md` (max 250 words) containing:
-
-- **What was the bug?**
-- **Why did it happen?**
-- **Why does your fix solve it?**
-- **One realistic case / edge case your tests still don’t cover**
-
-## Submission
-
-- Submit a public GitHub repository URL containing your solution to the Google form link provided.
