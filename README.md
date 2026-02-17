@@ -52,7 +52,6 @@ docker run --rm ai-assignment
 - src/httpClient.ts — lightweight HTTP client
 - src/tokens.ts — token helper utilities
 - tests/httpClient.test.ts — coverage for HTTP client behavior
-- tests/dummy.test.ts — placeholder sanity test
 - EXPLANATION.md — summary of bug, fix, and coverage notes
 - README.md — this guide
 
